@@ -41,7 +41,19 @@ export const actions: Actions = {
 		const stepsJson = String(fd.get('stepsJson') ?? '[]');
 
 		try {
-			const steps = JSON.parse(stepsJson);
+			const parsed = JSON.parse(stepsJson);
+			const steps = Array.isArray(parsed)
+				? parsed
+						.map((s: { stepLabel?: string; title?: string; description?: string }) => ({
+							stepLabel: String(s?.stepLabel ?? '').trim(),
+							title: String(s?.title ?? '').trim(),
+							description: String(s?.description ?? '').trim()
+						}))
+						.filter((s) => s.title || s.description || s.stepLabel)
+				: [];
+			if (steps.length === 0) {
+				return fail(400, { error: 'Minimal harus ada 1 langkah alur terapi.' });
+			}
 			await saveCmsSection('flow', { badge, title, subtitle, footerNote, steps });
 			return { successSection: 'flow' };
 		} catch {

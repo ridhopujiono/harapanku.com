@@ -608,19 +608,20 @@
 					<div class="relative flex flex-col rounded-3xl border border-slate-100 bg-[#f8fafc] p-7 shadow-clinical">
 						<div class="mb-5 flex items-center justify-between">
 							<span
-								class="flex h-11 w-11 items-center justify-center rounded-2xl font-heading text-lg font-bold text-white shadow-xs {idx ===
+								class="flex h-11 w-11 items-center justify-center rounded-2xl font-heading text-lg font-bold text-white shadow-xs {idx %
+									3 ===
 								1
 									? 'bg-brand-sage'
-									: idx === 2
+									: idx % 3 === 2
 										? 'bg-blue-600'
 										: 'bg-brand-blue'}"
 							>
 								{idx + 1}
 							</span>
 							<span
-								class="font-subheading text-xs font-bold {idx === 1
+								class="font-subheading text-xs font-bold {idx % 3 === 1
 									? 'text-brand-sage-dark'
-									: idx === 2
+									: idx % 3 === 2
 										? 'text-blue-600'
 										: 'text-brand-blue'}"
 							>

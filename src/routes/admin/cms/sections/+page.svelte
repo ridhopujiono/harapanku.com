@@ -158,19 +158,47 @@
 				<div class="space-y-3">
 					{#each flowSteps as st, i}
 						<div class="rounded-xl border border-blue-100 bg-[#F8FBFF] p-4">
-							<p class="mb-2 text-xs font-bold text-blue-700">Langkah #{i + 1}</p>
+							<div class="mb-2 flex items-center justify-between">
+								<p class="text-xs font-bold text-blue-700">Langkah #{i + 1}</p>
+								{#if flowSteps.length > 1}
+									<button
+										type="button"
+										onclick={() => (flowSteps = flowSteps.filter((_, idx) => idx !== i))}
+										class="cursor-pointer text-xs font-semibold text-blue-700 hover:underline"
+									>
+										Hapus
+									</button>
+								{/if}
+							</div>
 							<div class="grid gap-3 sm:grid-cols-2">
 								<input bind:value={st.stepLabel} placeholder="Label Langkah" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs" />
 								<input bind:value={st.title} placeholder="Judul Langkah" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs" />
 							</div>
-							<textarea bind:value={st.description} rows="2" class="mt-2 w-full rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs"></textarea>
+							<textarea bind:value={st.description} rows="2" placeholder="Deskripsi langkah alur terapi..." class="mt-2 w-full rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs"></textarea>
 						</div>
 					{/each}
 				</div>
 
-				<button type="submit" class="cursor-pointer rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-blue-700">
-					Simpan Alur Terapi
-				</button>
+				<div class="flex flex-wrap gap-3">
+					<button
+						type="button"
+						onclick={() =>
+							(flowSteps = [
+								...flowSteps,
+								{
+									stepLabel: `Langkah ${flowSteps.length + 1}`,
+									title: 'Langkah Baru',
+									description: ''
+								}
+							])}
+						class="cursor-pointer rounded-xl border border-blue-200 bg-white px-4 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"
+					>
+						+ Tambah Langkah
+					</button>
+					<button type="submit" class="cursor-pointer rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-blue-700">
+						Simpan Alur Terapi
+					</button>
+				</div>
 			</form>
 		</section>
 	{:else if activeTab === 'transparency'}
