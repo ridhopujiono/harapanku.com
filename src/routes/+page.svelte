@@ -944,7 +944,7 @@
 	<!-- ========================================================================= -->
 	<!-- 8. TESTIMONI ORANG TUA (HORIZONTAL SCROLL)                                -->
 	<!-- ========================================================================= -->
-	{#if data.cms.testimonials.items.length > 0}
+	{#if data.testimonials.length > 0}
 		<section class="w-full border-y border-slate-100 bg-[#f8fafc] py-16 sm:py-20" id="testimoni">
 			<div class="mx-auto max-w-[1240px] px-5 sm:px-8">
 				<div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -984,7 +984,7 @@
 					bind:this={testimonialScroller}
 					class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4"
 				>
-					{#each data.cms.testimonials.items as testi, idx}
+					{#each data.testimonials as testi, idx (testi.id)}
 						{@const isSage = idx % 2 === 1}
 						<div class="flex w-[86%] flex-none snap-start flex-col justify-between rounded-3xl border border-slate-100 bg-white p-7 shadow-clinical transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-clinical-hover sm:w-[360px] lg:w-[390px]">
 							<div>

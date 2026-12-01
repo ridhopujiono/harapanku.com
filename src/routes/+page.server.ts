@@ -8,11 +8,15 @@ import { DEFAULT_PACKAGES, DEFAULT_SERVICES } from '$lib/data/defaults';
 import { normalizeWa } from '$lib/server/auth';
 import { loadLandingCms } from '$lib/server/cms';
 import { saveDevAppointment } from '$lib/server/dev-store';
+import { loadPublishedTestimonials } from '$lib/server/testimonials';
 import { env } from '$env/dynamic/private';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	const cms = await loadLandingCms();
+	const [cms, publishedTestimonials] = await Promise.all([
+		loadLandingCms(),
+		loadPublishedTestimonials()
+	]);
 	try {
 		const [dbServices, dbPackages, dbArticles] = await Promise.all([
 			db.select().from(services).where(eq(services.isActive, true)),
@@ -77,14 +81,16 @@ export const load: PageServerLoad = async () => {
 			cms,
 			services: mappedServices,
 			packages: mappedPackages,
-			articles: mappedArticles
+			articles: mappedArticles,
+			testimonials: publishedTestimonials
 		};
 	} catch {
 		return {
 			cms,
 			services: DEFAULT_SERVICES,
 			packages: DEFAULT_PACKAGES,
-			articles: DEFAULT_ARTICLES
+			articles: DEFAULT_ARTICLES,
+			testimonials: publishedTestimonials
 		};
 	}
 };

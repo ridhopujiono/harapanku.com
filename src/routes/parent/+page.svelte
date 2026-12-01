@@ -26,6 +26,11 @@
 			onclick: () => (activeSection = 'targets')
 		},
 		{
+			label: 'Testimoni',
+			icon: 'rate_review',
+			href: '/parent/testimoni'
+		},
+		{
 			label: 'Skrining Mandiri',
 			icon: 'psychology',
 			href: '/skrining'

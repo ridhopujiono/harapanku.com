@@ -268,4 +268,23 @@ CREATE TABLE IF NOT EXISTS articles (
     KEY idx_articles_pub (is_published, published_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ==========================================
+-- DOMAIN 7: TESTIMONIALS
+-- ==========================================
+
+CREATE TABLE IF NOT EXISTS testimonials (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    parent_user_id CHAR(36) NULL,
+    parent_name VARCHAR(150) NOT NULL,
+    child_info VARCHAR(180) NOT NULL,
+    program_label VARCHAR(120) NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL DEFAULT 5,
+    quote TEXT NOT NULL,
+    is_published BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    KEY idx_testimonials_pub (is_published, created_at),
+    KEY idx_testimonials_parent (parent_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;

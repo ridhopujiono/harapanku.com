@@ -227,3 +227,16 @@ export const articles = mysqlTable('articles', {
 	createdAt: datetime('created_at').notNull(),
 	updatedAt: datetime('updated_at').notNull()
 });
+
+export const testimonials = mysqlTable('testimonials', {
+	id: int('id', { unsigned: true }).autoincrement().primaryKey(),
+	parentUserId: char('parent_user_id', { length: 36 }),
+	parentName: varchar('parent_name', { length: 150 }).notNull(),
+	childInfo: varchar('child_info', { length: 180 }).notNull(),
+	programLabel: varchar('program_label', { length: 120 }).notNull(),
+	rating: tinyint('rating', { unsigned: true }).notNull().default(5),
+	quote: text('quote').notNull(),
+	isPublished: boolean('is_published').notNull().default(true),
+	createdAt: datetime('created_at').notNull(),
+	updatedAt: datetime('updated_at').notNull()
+});

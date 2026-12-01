@@ -13,7 +13,8 @@
     "db:seed-staff": "node database/seed-staff.mjs",
     "db:seed-cms": "node database/seed-cms.mjs",
     "db:seed-milestones": "node database/seed-milestone-questions.mjs",
-    "db:seed-articles": "node database/seed-articles.mjs"
+    "db:seed-articles": "node database/seed-articles.mjs",
+    "db:seed-testimonials": "node database/seed-testimonials.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^5.2.12",

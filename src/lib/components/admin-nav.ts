@@ -38,6 +38,12 @@ export function getAdminNavItems(currentPath: string): NavItem[] {
 			icon: 'article',
 			href: '/admin/cms/articles',
 			active: currentPath === '/admin/cms/articles'
+		},
+		{
+			label: 'Testimoni',
+			icon: 'rate_review',
+			href: '/admin/cms/testimonials',
+			active: currentPath === '/admin/cms/testimonials'
 		}
 	];
 }
