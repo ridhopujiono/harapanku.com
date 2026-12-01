@@ -277,4 +277,41 @@
 			</form>
 		</section>
 	</div>
+
+	<!-- Google Analytics 4 -->
+	<section class="mt-6 rounded-2xl border border-blue-100 bg-white p-6 shadow-xs">
+		<div class="border-b border-blue-50 pb-4">
+			<h2 class="font-heading text-base font-bold text-slate-900">Google Analytics 4 (GA4)</h2>
+			<p class="text-xs text-slate-500">
+				Masukkan Measurement ID (contoh: <code>G-XXXXXXXXXX</code>) untuk mengaktifkan pelacakan pengunjung secara otomatis di seluruh halaman publik
+			</p>
+		</div>
+
+		{#if form?.successAnalytics}
+			<div class="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs font-bold text-blue-800">
+				Pengaturan Google Analytics berhasil disimpan!
+			</div>
+		{/if}
+
+		<form method="POST" action="?/saveAnalytics" use:enhance class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+			<div class="flex-1">
+				<label for="ga-id" class="mb-1 block text-xs font-bold text-slate-700">
+					Measurement ID (kosongkan jika ingin menonaktifkan)
+				</label>
+				<input
+					id="ga-id"
+					name="measurementId"
+					value={data.analytics.measurementId}
+					placeholder="G-XXXXXXXXXX"
+					class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm outline-none focus:border-blue-600"
+				/>
+			</div>
+			<button
+				type="submit"
+				class="cursor-pointer rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700"
+			>
+				Simpan Google Analytics
+			</button>
+		</form>
+	</section>
 </DashboardShell>

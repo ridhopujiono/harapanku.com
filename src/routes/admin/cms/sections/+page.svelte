@@ -7,14 +7,15 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const navItems = getAdminNavItems('/admin/cms/sections');
 
-	let activeTab = $state<'advantages' | 'flow' | 'transparency' | 'facilities' | 'teams' | 'faq'>(
-		'advantages'
-	);
+	let activeTab = $state<
+		'advantages' | 'flow' | 'transparency' | 'facilities' | 'teams' | 'testimonials' | 'faq'
+	>('advantages');
 
 	let advItems = $state<typeof data.advantages.items>([]);
 	let flowSteps = $state<typeof data.flow.steps>([]);
 	let facItems = $state<typeof data.facilities.items>([]);
 	let teamMembers = $state<typeof data.teams.members>([]);
+	let testimonialItems = $state<typeof data.testimonials.items>([]);
 	let faqItems = $state<typeof data.faq.items>([]);
 
 	$effect(() => {
@@ -22,6 +23,7 @@
 		flowSteps = structuredClone(data.flow.steps);
 		facItems = structuredClone(data.facilities.items);
 		teamMembers = structuredClone(data.teams.members);
+		testimonialItems = structuredClone(data.testimonials.items);
 		faqItems = structuredClone(data.faq.items);
 	});
 </script>
@@ -45,6 +47,7 @@
 			{ id: 'transparency', label: '7. Teknologi Transparansi' },
 			{ id: 'facilities', label: '8. Fasilitas Klinik' },
 			{ id: 'teams', label: 'Our Teams' },
+			{ id: 'testimonials', label: '9. Testimoni' },
 			{ id: 'faq', label: '11. Bantuan & FAQ' }
 		] as t}
 			<button
@@ -348,6 +351,76 @@
 					</button>
 					<button type="submit" class="cursor-pointer rounded-xl bg-blue-600 px-6 py-2 text-xs font-bold text-white hover:bg-blue-700">
 						Simpan Our Teams
+					</button>
+				</div>
+			</form>
+		</section>
+	{:else if activeTab === 'testimonials'}
+		<section class="rounded-2xl border border-blue-100 bg-white p-6 shadow-xs">
+			<h2 class="font-heading text-base font-bold text-slate-900">Section Testimoni Orang Tua</h2>
+			<form method="POST" action="?/saveTestimonials" use:enhance class="mt-4 space-y-4">
+				<input type="hidden" name="itemsJson" value={JSON.stringify(testimonialItems)} />
+				<div class="grid gap-3 sm:grid-cols-2">
+					<div>
+						<label for="testi-badge" class="mb-1 block text-xs font-bold text-slate-700">Badge</label>
+						<input id="testi-badge" name="badge" value={data.testimonials.badge} class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm" />
+					</div>
+					<div>
+						<label for="testi-title" class="mb-1 block text-xs font-bold text-slate-700">Judul Section</label>
+						<input id="testi-title" name="title" value={data.testimonials.title} class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm" />
+					</div>
+				</div>
+				<div>
+					<label for="testi-sub" class="mb-1 block text-xs font-bold text-slate-700">Subjudul</label>
+					<textarea id="testi-sub" name="subtitle" rows="2" class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm">{data.testimonials.subtitle}</textarea>
+				</div>
+
+				<div class="space-y-3">
+					{#each testimonialItems as item, i}
+						<div class="rounded-xl border border-blue-100 bg-[#F8FBFF] p-4">
+							<div class="mb-2 flex items-center justify-between">
+								<span class="text-xs font-bold text-blue-700">Testimoni #{i + 1}</span>
+								{#if testimonialItems.length > 1}
+									<button
+										type="button"
+										onclick={() => (testimonialItems = testimonialItems.filter((_, idx) => idx !== i))}
+										class="cursor-pointer text-xs font-semibold text-blue-700 hover:underline"
+									>
+										Hapus
+									</button>
+								{/if}
+							</div>
+							<div class="grid gap-3 sm:grid-cols-4">
+								<input bind:value={item.parentName} placeholder="Nama Orang Tua" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold" />
+								<input bind:value={item.childInfo} placeholder="Keterangan Anak (mis. Orang Tua Ananda K., 3 Th)" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs" />
+								<input bind:value={item.programLabel} placeholder="Program Terapi" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs" />
+								<input bind:value={item.rating} type="number" min="1" max="5" placeholder="Rating (1-5)" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs" />
+							</div>
+							<textarea bind:value={item.quote} rows="2" placeholder="Isi kutipan testimoni orang tua..." class="mt-2 w-full rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs"></textarea>
+						</div>
+					{/each}
+				</div>
+
+				<div class="flex flex-wrap gap-3">
+					<button
+						type="button"
+						onclick={() =>
+							(testimonialItems = [
+								...testimonialItems,
+								{
+									parentName: 'Bunda / Ayah',
+									childInfo: 'Orang Tua Ananda (Usia Anak)',
+									programLabel: 'Program Terapi',
+									rating: 5,
+									quote: ''
+								}
+							])}
+						class="cursor-pointer rounded-xl border border-blue-200 bg-white px-4 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"
+					>
+						+ Tambah Testimoni
+					</button>
+					<button type="submit" class="cursor-pointer rounded-xl bg-blue-600 px-6 py-2 text-xs font-bold text-white hover:bg-blue-700">
+						Simpan Testimoni
 					</button>
 				</div>
 			</form>

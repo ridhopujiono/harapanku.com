@@ -136,10 +136,10 @@
 							<span>Cek Skrining Mandiri</span>
 						</a>
 						<a
-							href="/#paket-asesmen"
+							href="/#layanan"
 							class="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-white px-4 py-2.5 font-subheading text-xs font-bold text-brand-blue transition hover:bg-blue-50"
 						>
-							<span>Lihat Paket Asesmen</span>
+							<span>Lihat Layanan Terapi</span>
 						</a>
 					</div>
 				</div>

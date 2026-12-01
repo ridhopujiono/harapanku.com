@@ -91,6 +91,21 @@ export interface InvestmentCms {
 	calloutButton: string;
 }
 
+export interface TestimonialItem {
+	parentName: string;
+	childInfo: string;
+	programLabel: string;
+	rating: number;
+	quote: string;
+}
+
+export interface TestimonialsCms {
+	badge: string;
+	title: string;
+	subtitle: string;
+	items: TestimonialItem[];
+}
+
 export interface FaqItem {
 	q: string;
 	a: string;
@@ -115,6 +130,10 @@ export interface FooterCms {
 	copyright: string;
 }
 
+export interface AnalyticsCms {
+	measurementId: string;
+}
+
 export interface LandingCmsData {
 	hero: HeroCms;
 	articles_header: SectionHeaderCms;
@@ -125,8 +144,10 @@ export interface LandingCmsData {
 	facilities: FacilitiesCms;
 	teams: TeamsCms;
 	investment: InvestmentCms;
+	testimonials: TestimonialsCms;
 	faq: FaqCms;
 	footer: FooterCms;
+	analytics: AnalyticsCms;
 }
 
 export const DEFAULT_CMS: LandingCmsData = {
@@ -296,6 +317,46 @@ export const DEFAULT_CMS: LandingCmsData = {
 			'Gunakan platform skrining mandiri 3-5 menit berbasis Denver II & M-CHAT-R/F dengan kalkulator usia koreksi prematur dan roadmap stimulasi 14 hari di rumah.',
 		calloutButton: 'Mulai Skrining Mandiri'
 	},
+	testimonials: {
+		badge: 'TESTIMONI ORANG TUA',
+		title: 'Cerita Nyata Keluarga Bersama Harapanku',
+		subtitle:
+			'Kepercayaan Ayah dan Bunda adalah semangat kami dalam mendampingi setiap kemajuan kecil buah hati secara transparan dan penuh kasih.',
+		items: [
+			{
+				parentName: 'Bunda Rina Wijaya',
+				childInfo: 'Orang Tua Ananda K. (3,5 Tahun)',
+				programLabel: 'Terapi Wicara & Okupasi',
+				rating: 5,
+				quote:
+					'Awalnya anak kami baru bisa mengucapkan 3 kata di usia 2,5 tahun. Setelah 4 bulan terapi wicara di Harapanku dan rutin mengikuti panduan stimulasi harian dari Parent Dashboard, sekarang sudah lancar merangkai kalimat dan jauh lebih percaya diri.'
+			},
+			{
+				parentName: 'Ayah Hendra Pratama',
+				childInfo: 'Orang Tua Ananda A. (4 Tahun)',
+				programLabel: 'Terapi Perilaku (ABA) & Sensori',
+				rating: 5,
+				quote:
+					'Yang paling membuat kami tenang adalah tidak ada daftar tunggu berbulan-bulan. Terapisnya sangat sabar, ruangannya nyaman untuk anak, dan setiap selesai sesi kami selalu mendapat laporan perkembangan yang jelas beserta latihan di rumah.'
+			},
+			{
+				parentName: 'Bunda Sari Kusuma',
+				childInfo: 'Orang Tua Ananda N. (2,8 Tahun)',
+				programLabel: 'Asesmen & Okupasi Sensori',
+				rating: 5,
+				quote:
+					'Dulu si kecil mudah sekali tantrum di tempat ramai dan sulit fokus duduk sebentar. Setelah evaluasi psikolog dan program okupasi bertahap di Harapanku, regulasi emosinya membaik drastis dan kini mulai siap masuk PAUD.'
+			},
+			{
+				parentName: 'Bunda Maya & Ayah Dani',
+				childInfo: 'Orang Tua Ananda R. (5 Tahun)',
+				programLabel: 'Terapi Terpadu Persiapan Sekolah',
+				rating: 5,
+				quote:
+					'Kolaborasi antara terapis, psikolog klinis, dan kami sebagai orang tua terasa sangat dekat. Kami benar-benar paham target bulanan anak dan bisa memantau progres motorik halusnya minggu demi minggu.'
+			}
+		]
+	},
 	faq: {
 		badge: 'Bantuan & Informasi',
 		title: 'Pertanyaan Seputar Layanan Harapanku',
@@ -331,5 +392,8 @@ export const DEFAULT_CMS: LandingCmsData = {
 		hoursWeekday: '08:00 – 17:00 WITA',
 		hoursSunday: 'Khusus Reservasi Khusus',
 		copyright: '© 2026 Klinik Tumbuh Kembang Harapanku. Seluruh hak cipta dilindungi.'
+	},
+	analytics: {
+		measurementId: 'G-DY08D65L64'
 	}
 };

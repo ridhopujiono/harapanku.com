@@ -1,7 +1,9 @@
 import { env } from '$env/dynamic/private';
+import { loadLandingCms } from '$lib/server/cms';
 import type { LayoutServerLoad } from './$types';
 
 const INTERNAL_BYPASS_PREFIXES = ['/login', '/logout', '/admin', '/clinic', '/parent'];
+const VALID_GA_REGEX = /^(G|GT|AW|DC)-[A-Z0-9-]+$/i;
 
 export const load: LayoutServerLoad = async ({ url }) => {
 	const appEnv = (env.APP_ENV ?? 'development').toLowerCase();
@@ -16,8 +18,18 @@ export const load: LayoutServerLoad = async ({ url }) => {
 		!Number.isNaN(launchTime) &&
 		Date.now() < launchTime;
 
+	let gaMeasurementId = '';
+	if (!url.pathname.startsWith('/admin')) {
+		const cms = await loadLandingCms();
+		const candidate = (cms.analytics?.measurementId || env.GA_MEASUREMENT_ID || '').trim();
+		if (VALID_GA_REGEX.test(candidate)) {
+			gaMeasurementId = candidate.toUpperCase();
+		}
+	}
+
 	return {
 		isCountdownMode,
-		launchAt
+		launchAt,
+		gaMeasurementId
 	};
 };

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { afterNavigate } from '$app/navigation';
 	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
 
@@ -13,6 +14,26 @@
 			nowMs = Date.now();
 		}, 1000);
 		return () => clearInterval(timer);
+	});
+
+	let gaInitScript = $derived(
+		data.gaMeasurementId
+			? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(data.gaMeasurementId)},{send_page_view:false});<\/script>`
+			: ''
+	);
+
+	afterNavigate(({ to }) => {
+		if (!data.gaMeasurementId || typeof window === 'undefined' || !to) return;
+		const win = window as unknown as {
+			gtag?: (cmd: string, target: string, params?: Record<string, unknown>) => void;
+		};
+		if (typeof win.gtag === 'function') {
+			win.gtag('event', 'page_view', {
+				page_path: to.url.pathname + to.url.search,
+				page_location: to.url.href,
+				page_title: typeof document !== 'undefined' ? document.title : ''
+			});
+		}
 	});
 
 	let targetMs = $derived(new Date(data.launchAt).getTime());
@@ -29,6 +50,13 @@
 <svelte:head>
 	{#if data.isCountdownMode}
 		<title>Segera Hadir — Klinik Tumbuh Kembang Harapanku</title>
+	{/if}
+	{#if data.gaMeasurementId}
+		<script
+			async
+			src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(data.gaMeasurementId)}`}
+		></script>
+		{@html gaInitScript}
 	{/if}
 </svelte:head>
 

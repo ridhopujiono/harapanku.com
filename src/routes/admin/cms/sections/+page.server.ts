@@ -11,6 +11,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		transparency: cms.transparency,
 		facilities: cms.facilities,
 		teams: cms.teams,
+		testimonials: cms.testimonials,
 		faq: cms.faq
 	};
 };
@@ -163,6 +164,46 @@ export const actions: Actions = {
 			return fail(400, {
 				error: err instanceof Error ? err.message : 'Gagal menyimpan Our Teams.'
 			});
+		}
+	},
+
+	saveTestimonials: async ({ request }) => {
+		const fd = await request.formData();
+		const badge = String(fd.get('badge') ?? '').trim();
+		const title = String(fd.get('title') ?? '').trim();
+		const subtitle = String(fd.get('subtitle') ?? '').trim();
+		const itemsJson = String(fd.get('itemsJson') ?? '[]');
+
+		try {
+			const parsed = JSON.parse(itemsJson);
+			const items = Array.isArray(parsed)
+				? parsed
+						.map(
+							(t: {
+								parentName?: string;
+								childInfo?: string;
+								programLabel?: string;
+								rating?: number;
+								quote?: string;
+							}) => ({
+								parentName: String(t?.parentName ?? '').trim(),
+								childInfo: String(t?.childInfo ?? '').trim(),
+								programLabel: String(t?.programLabel ?? '').trim(),
+								rating: Math.min(5, Math.max(1, Number(t?.rating ?? 5) || 5)),
+								quote: String(t?.quote ?? '').trim()
+							})
+						)
+						.filter((t) => t.parentName || t.quote)
+				: [];
+
+			if (items.length === 0) {
+				return fail(400, { error: 'Minimal harus ada 1 testimoni.' });
+			}
+
+			await saveCmsSection('testimonials', { badge, title, subtitle, items });
+			return { successSection: 'testimonials' };
+		} catch {
+			return fail(400, { error: 'Gagal menyimpan Testimoni.' });
 		}
 	}
 };

@@ -37,6 +37,7 @@ services:
       DATABASE_URL: mysql://${MYSQL_USER:-harapanku_app}:${MYSQL_PASSWORD:-harapanku_app_secret}@db:3306/${MYSQL_DATABASE:-harapanku}
       SESSION_SECRET: ${SESSION_SECRET:-change_this_to_a_long_random_secret_string}
       CLINIC_WA_NUMBER: ${CLINIC_WA_NUMBER:-6285248282929}
+      GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
       ORIGIN: ${ORIGIN:-https://harapanku.id}
       UPLOAD_DIR: /app/uploads
     ports:

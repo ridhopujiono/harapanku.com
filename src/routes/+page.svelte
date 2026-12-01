@@ -13,6 +13,7 @@
 	let isSubmitting = $state(false);
 	let articleScroller = $state<HTMLDivElement | null>(null);
 	let teamScroller = $state<HTMLDivElement | null>(null);
+	let testimonialScroller = $state<HTMLDivElement | null>(null);
 
 	function scrollArticles(dir: 'prev' | 'next') {
 		if (!articleScroller) return;
@@ -24,6 +25,12 @@
 		if (!teamScroller) return;
 		const distance = dir === 'next' ? 380 : -380;
 		teamScroller.scrollBy({ left: distance, behavior: 'smooth' });
+	}
+
+	function scrollTestimonials(dir: 'prev' | 'next') {
+		if (!testimonialScroller) return;
+		const distance = dir === 'next' ? 380 : -380;
+		testimonialScroller.scrollBy({ left: distance, behavior: 'smooth' });
 	}
 
 	// Demo Parent Dashboard state
@@ -87,6 +94,9 @@
 	function formatRupiah(amount: number) {
 		return new Intl.NumberFormat('id-ID').format(amount);
 	}
+
+	// Sementara sembunyikan section paket/harga pada landing page publik (ubah ke true untuk menampilkan kembali)
+	const showPricingSection = false;
 </script>
 
 <svelte:head>
@@ -120,7 +130,7 @@
 			<a href="#alur" class="py-2 transition-colors hover:text-brand-blue">Alur Konsultasi</a>
 			<a href="#dashboard" class="py-2 transition-colors hover:text-brand-blue">Parent Dashboard</a>
 			<a href="#fasilitas" class="py-2 transition-colors hover:text-brand-blue">Fasilitas</a>
-			<a href="#paket-asesmen" class="py-2 transition-colors hover:text-brand-blue">Paket Asesmen</a>
+			<a href="#testimoni" class="py-2 transition-colors hover:text-brand-blue">Testimoni</a>
 			<a href="#faq" class="py-2 transition-colors hover:text-brand-blue">FAQ</a>
 			<a
 				href="/skrining"
@@ -192,7 +202,7 @@
 					<a href="#alur" onclick={() => (mobileMenuOpen = false)} class="py-1 hover:text-brand-blue">Alur Konsultasi</a>
 					<a href="#dashboard" onclick={() => (mobileMenuOpen = false)} class="py-1 hover:text-brand-blue">Parent Dashboard</a>
 					<a href="#fasilitas" onclick={() => (mobileMenuOpen = false)} class="py-1 hover:text-brand-blue">Fasilitas Klinik</a>
-					<a href="#paket-asesmen" onclick={() => (mobileMenuOpen = false)} class="py-1 hover:text-brand-blue">Paket Asesmen &amp; Biaya</a>
+					<a href="#testimoni" onclick={() => (mobileMenuOpen = false)} class="py-1 hover:text-brand-blue">Testimoni Orang Tua</a>
 					<a href="#faq" onclick={() => (mobileMenuOpen = false)} class="py-1 hover:text-brand-blue">Tanya Jawab (FAQ)</a>
 					<a
 						href="/skrining"
@@ -932,8 +942,102 @@
 	</section>
 
 	<!-- ========================================================================= -->
-	<!-- 8. TRANSPARENT PRICING PACKAGES                                           -->
+	<!-- 8. TESTIMONI ORANG TUA (HORIZONTAL SCROLL)                                -->
 	<!-- ========================================================================= -->
+	{#if data.cms.testimonials.items.length > 0}
+		<section class="w-full border-y border-slate-100 bg-[#f8fafc] py-16 sm:py-20" id="testimoni">
+			<div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+				<div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+					<div class="max-w-2xl">
+						<span class="mb-3 inline-block rounded-full bg-brand-blue-light px-3.5 py-1 font-subheading text-xs font-extrabold tracking-wider text-brand-blue uppercase">
+							{data.cms.testimonials.badge}
+						</span>
+						<h2 class="mb-2 font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+							{data.cms.testimonials.title}
+						</h2>
+						<p class="font-body text-sm leading-relaxed text-slate-600 sm:text-base">
+							{data.cms.testimonials.subtitle}
+						</p>
+					</div>
+
+					<div class="flex items-center gap-2 self-start md:self-auto">
+						<button
+							type="button"
+							onclick={() => scrollTestimonials('prev')}
+							aria-label="Geser testimoni ke kiri"
+							class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-xs transition hover:border-brand-blue hover:text-brand-blue"
+						>
+							<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+						</button>
+						<button
+							type="button"
+							onclick={() => scrollTestimonials('next')}
+							aria-label="Geser testimoni ke kanan"
+							class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-xs transition hover:border-brand-blue hover:text-brand-blue"
+						>
+							<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+						</button>
+					</div>
+				</div>
+
+				<div
+					bind:this={testimonialScroller}
+					class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4"
+				>
+					{#each data.cms.testimonials.items as testi, idx}
+						{@const isSage = idx % 2 === 1}
+						<div class="flex w-[86%] flex-none snap-start flex-col justify-between rounded-3xl border border-slate-100 bg-white p-7 shadow-clinical transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-clinical-hover sm:w-[360px] lg:w-[390px]">
+							<div>
+								<div class="mb-4 flex items-center justify-between gap-3">
+									<div class="flex items-center gap-0.5 text-amber-400" aria-label={`Rating ${testi.rating} dari 5`}>
+										{#each Array(Math.min(5, Math.max(1, testi.rating || 5))) as _}
+											<span class="material-symbols-outlined icon-fill text-[18px]">star</span>
+										{/each}
+									</div>
+									{#if testi.programLabel}
+										<span
+											class="rounded-full px-3 py-1 font-subheading text-[11px] font-bold {isSage
+												? 'bg-brand-sage-light text-brand-sage-dark'
+												: 'bg-brand-blue-light text-brand-blue'}"
+										>
+											{testi.programLabel}
+										</span>
+									{/if}
+								</div>
+
+								<p class="mb-6 font-body text-sm leading-relaxed text-slate-700 italic">
+									&ldquo;{testi.quote}&rdquo;
+								</p>
+							</div>
+
+							<div class="flex items-center gap-3.5 border-t border-slate-100 pt-4">
+								<div
+									class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl font-heading text-sm font-extrabold text-white shadow-xs {isSage
+										? 'bg-brand-sage'
+										: 'bg-brand-blue'}"
+								>
+									{testi.parentName.trim().slice(0, 1).toUpperCase() || 'O'}
+								</div>
+								<div class="min-w-0">
+									<h3 class="truncate font-heading text-sm font-bold text-slate-900">
+										{testi.parentName}
+									</h3>
+									<p class="truncate font-subheading text-xs font-medium text-slate-500">
+										{testi.childInfo}
+									</p>
+								</div>
+							</div>
+						</div>
+					{/each}
+				</div>
+			</div>
+		</section>
+	{/if}
+
+	<!-- ========================================================================= -->
+	<!-- 8B. TRANSPARENT PRICING PACKAGES (SEMENTARA DISEMBUNYIKAN)                -->
+	<!-- ========================================================================= -->
+	{#if showPricingSection}
 	<section class="w-full border-y border-slate-100 bg-[#f8fafc] py-16 sm:py-20" id="paket-asesmen">
 		<div class="mx-auto max-w-[1240px] px-5 sm:px-8">
 			<div class="mx-auto mb-14 max-w-2xl text-center">
@@ -1057,6 +1161,7 @@
 			</div>
 		</div>
 	</section>
+	{/if}
 
 	<!-- ========================================================================= -->
 	<!-- 9. FAQ ACCORDION                                                          -->
@@ -1220,7 +1325,7 @@
 					<li><a href="#alur" class="transition-colors hover:text-brand-blue">Alur Konsultasi</a></li>
 					<li><a href="#dashboard" class="transition-colors hover:text-brand-blue">Parent Dashboard</a></li>
 					<li><a href="#fasilitas" class="transition-colors hover:text-brand-blue">Fasilitas Klinik</a></li>
-					<li><a href="#paket-asesmen" class="transition-colors hover:text-brand-blue">Paket &amp; Biaya</a></li>
+					<li><a href="#testimoni" class="transition-colors hover:text-brand-blue">Testimoni</a></li>
 				</ul>
 			</div>
 		</div>

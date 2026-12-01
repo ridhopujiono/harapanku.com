@@ -7,7 +7,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return {
 		user: locals.user,
 		hero: cms.hero,
-		footer: cms.footer
+		footer: cms.footer,
+		analytics: cms.analytics
 	};
 };
 
@@ -83,5 +84,21 @@ export const actions: Actions = {
 		});
 
 		return { successFooter: true };
+	},
+
+	saveAnalytics: async ({ request }) => {
+		const formData = await request.formData();
+		const measurementId = String(formData.get('measurementId') ?? '')
+			.trim()
+			.toUpperCase();
+
+		if (measurementId && !/^(G|GT|AW|DC)-[A-Z0-9-]+$/i.test(measurementId)) {
+			return fail(400, {
+				error: 'Format Measurement ID Google Analytics tidak valid (contoh yang benar: G-XXXXXXXXXX).'
+			});
+		}
+
+		await saveCmsSection('analytics', { measurementId });
+		return { successAnalytics: true };
 	}
 };

@@ -37,6 +37,10 @@
 		</div>
 	{/if}
 
+	<div class="mb-5 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-xs font-semibold text-blue-800">
+		Catatan: Section Paket &amp; Harga saat ini sedang <strong>disembunyikan sementara</strong> pada landing page publik dan digantikan oleh section <strong>Testimoni</strong>. Data di halaman ini tetap tersimpan dan siap ditampilkan kembali kapan pun dibutuhkan.
+	</div>
+
 	<!-- 9. Investasi Tumbuh Kembang & Banner Skrining -->
 	<section class="rounded-2xl border border-blue-100 bg-white p-6 shadow-xs">
 		<h2 class="font-heading text-base font-bold text-slate-900">
