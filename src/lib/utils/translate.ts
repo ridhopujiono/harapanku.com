@@ -29,6 +29,37 @@ export function protectMaterialIcons(root: ParentNode = document): void {
 	});
 }
 
+let isRestoringBrand = false;
+
+export function restoreBrandNameInDocument(): void {
+	if (typeof document === 'undefined' || isRestoringBrand) return;
+	if (readStoredLang() !== 'en') return;
+
+	isRestoringBrand = true;
+	try {
+		const replaceBrand = (text: string) =>
+			text.replace(/\bmy\s+hope\b/gi, (m) => (m === m.toUpperCase() ? 'HARAPANKU' : 'Harapanku'));
+
+		if (/\bmy\s+hope\b/i.test(document.title)) {
+			document.title = replaceBrand(document.title);
+		}
+
+		const fonts = document.querySelectorAll('font');
+		fonts.forEach((fontEl) => {
+			const walker = document.createTreeWalker(fontEl, NodeFilter.SHOW_TEXT);
+			let node = walker.nextNode();
+			while (node) {
+				if (node.nodeValue && /\bmy\s+hope\b/i.test(node.nodeValue)) {
+					node.nodeValue = replaceBrand(node.nodeValue);
+				}
+				node = walker.nextNode();
+			}
+		});
+	} finally {
+		isRestoringBrand = false;
+	}
+}
+
 function setGoogTransCookie(lang: SiteLang): void {
 	if (typeof document === 'undefined') return;
 	const host = window.location.hostname;
@@ -127,6 +158,9 @@ export function switchSiteLanguage(lang: SiteLang): void {
 		} else {
 			loadGoogleTranslateScript();
 		}
+		setTimeout(restoreBrandNameInDocument, 200);
+		setTimeout(restoreBrandNameInDocument, 700);
+		setTimeout(restoreBrandNameInDocument, 1400);
 	} else {
 		// Restore clean original Indonesian DOM without leftover translation tags
 		window.location.reload();

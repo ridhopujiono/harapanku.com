@@ -179,7 +179,7 @@
 		<div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6">
 			<a href="/" class="flex items-center gap-3">
 				<img src="/assets/images/logo.png" alt="Harapanku" class="h-9 w-auto" />
-				<span class="hidden text-xs font-bold text-teal-700 sm:inline">
+				<span class="notranslate hidden text-xs font-bold text-teal-700 sm:inline" translate="no">
 					🌱 TumbuhKembang.id
 				</span>
 			</a>

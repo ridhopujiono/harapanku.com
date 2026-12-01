@@ -6,6 +6,7 @@
 		loadGoogleTranslateScript,
 		protectMaterialIcons,
 		readStoredLang,
+		restoreBrandNameInDocument,
 		siteLang
 	} from '$lib/utils/translate';
 	import type { Snippet } from 'svelte';
@@ -29,14 +30,21 @@
 		siteLang.set(stored);
 		if (stored === 'en') {
 			loadGoogleTranslateScript();
+			setTimeout(restoreBrandNameInDocument, 300);
+			setTimeout(restoreBrandNameInDocument, 900);
 		}
 
 		const observer = new MutationObserver(() => {
 			if (readStoredLang() === 'en') {
 				protectMaterialIcons(document.body);
+				restoreBrandNameInDocument();
 			}
 		});
-		observer.observe(document.body, { childList: true, subtree: true });
+		observer.observe(document.documentElement, {
+			childList: true,
+			subtree: true,
+			characterData: true
+		});
 
 		return () => observer.disconnect();
 	});
