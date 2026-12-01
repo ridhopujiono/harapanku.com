@@ -69,7 +69,12 @@ export const actions: Actions = {
 		const whatsappDisplay = String(formData.get('whatsappDisplay') ?? '').trim();
 		const address = String(formData.get('address') ?? '').trim();
 		const phone = String(formData.get('phone') ?? '').trim();
+		const hoursTitle = String(formData.get('hoursTitle') ?? '').trim() || 'Jam Layanan';
+		const hoursWeekdayLabel =
+			String(formData.get('hoursWeekdayLabel') ?? '').trim() || 'Senin – Jumat';
 		const hoursWeekday = String(formData.get('hoursWeekday') ?? '').trim();
+		const hoursSundayLabel =
+			String(formData.get('hoursSundayLabel') ?? '').trim() || 'Sabtu – Minggu';
 		const hoursSunday = String(formData.get('hoursSunday') ?? '').trim();
 		const copyright = String(formData.get('copyright') ?? '').trim();
 
@@ -78,7 +83,10 @@ export const actions: Actions = {
 			whatsappDisplay,
 			address,
 			phone,
+			hoursTitle,
+			hoursWeekdayLabel,
 			hoursWeekday,
+			hoursSundayLabel,
 			hoursSunday,
 			copyright
 		});

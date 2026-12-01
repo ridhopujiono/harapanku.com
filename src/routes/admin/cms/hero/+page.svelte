@@ -237,24 +237,60 @@
 					>{data.footer.address}</textarea>
 				</div>
 
-				<div class="grid grid-cols-2 gap-3">
+				<div class="space-y-3 rounded-xl border border-blue-100 bg-[#F8FBFF] p-3.5">
 					<div>
-						<label for="footer-hw" class="mb-1 block text-xs font-bold text-slate-700">Jam Senin–Sabtu</label>
+						<label for="footer-ht" class="mb-1 block text-xs font-bold text-slate-700">Judul Kolom Jam Layanan</label>
 						<input
-							id="footer-hw"
-							name="hoursWeekday"
-							value={data.footer.hoursWeekday}
-							class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm outline-none focus:border-blue-600"
+							id="footer-ht"
+							name="hoursTitle"
+							value={data.footer.hoursTitle}
+							placeholder="Jam Layanan"
+							class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
 						/>
 					</div>
-					<div>
-						<label for="footer-hs" class="mb-1 block text-xs font-bold text-slate-700">Jam Minggu</label>
-						<input
-							id="footer-hs"
-							name="hoursSunday"
-							value={data.footer.hoursSunday}
-							class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm outline-none focus:border-blue-600"
-						/>
+					<div class="grid grid-cols-2 gap-3">
+						<div>
+							<label for="footer-hwl" class="mb-1 block text-xs font-bold text-slate-700">Label Hari Kerja</label>
+							<input
+								id="footer-hwl"
+								name="hoursWeekdayLabel"
+								value={data.footer.hoursWeekdayLabel}
+								placeholder="Senin – Jumat"
+								class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
+							/>
+						</div>
+						<div>
+							<label for="footer-hw" class="mb-1 block text-xs font-bold text-slate-700">Jam Hari Kerja</label>
+							<input
+								id="footer-hw"
+								name="hoursWeekday"
+								value={data.footer.hoursWeekday}
+								placeholder="08:00 – 17:00 WITA"
+								class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
+							/>
+						</div>
+					</div>
+					<div class="grid grid-cols-2 gap-3">
+						<div>
+							<label for="footer-hsl" class="mb-1 block text-xs font-bold text-slate-700">Label Akhir Pekan</label>
+							<input
+								id="footer-hsl"
+								name="hoursSundayLabel"
+								value={data.footer.hoursSundayLabel}
+								placeholder="Sabtu – Minggu"
+								class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
+							/>
+						</div>
+						<div>
+							<label for="footer-hs" class="mb-1 block text-xs font-bold text-slate-700">Keterangan / Jam Akhir Pekan</label>
+							<input
+								id="footer-hs"
+								name="hoursSunday"
+								value={data.footer.hoursSunday}
+								placeholder="Libur"
+								class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
+							/>
+						</div>
 					</div>
 				</div>
 

@@ -125,7 +125,10 @@ export interface FooterCms {
 	whatsappDisplay: string;
 	address: string;
 	phone: string;
+	hoursTitle: string;
+	hoursWeekdayLabel: string;
 	hoursWeekday: string;
+	hoursSundayLabel: string;
 	hoursSunday: string;
 	copyright: string;
 }
@@ -389,8 +392,11 @@ export const DEFAULT_CMS: LandingCmsData = {
 		whatsappDisplay: '+62 852-4828-2929',
 		address: 'Jl. MT Haryono No. 88, Balikpapan Selatan, Kalimantan Timur 76114',
 		phone: '(0542) 876-209',
+		hoursTitle: 'Jam Layanan',
+		hoursWeekdayLabel: 'Senin – Jumat',
 		hoursWeekday: '08:00 – 17:00 WITA',
-		hoursSunday: 'Khusus Reservasi Khusus',
+		hoursSundayLabel: 'Sabtu – Minggu',
+		hoursSunday: 'Libur',
 		copyright: '© 2026 Klinik Tumbuh Kembang Harapanku. Seluruh hak cipta dilindungi.'
 	},
 	analytics: {

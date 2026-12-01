@@ -1306,13 +1306,13 @@
 			</div>
 
 			<div class="flex flex-col gap-3 md:col-span-3">
-				<h4 class="font-heading text-base font-bold text-slate-900">Jam Layanan</h4>
+				<h4 class="font-heading text-base font-bold text-slate-900">{data.cms.footer.hoursTitle}</h4>
 				<div class="flex items-start gap-2 font-body text-sm text-slate-600">
 					<span class="material-symbols-outlined mt-0.5 text-[20px] text-brand-sage">schedule</span>
 					<div class="flex flex-col">
-						<span class="font-semibold text-slate-800">Senin – Sabtu:</span>
+						<span class="font-semibold text-slate-800">{data.cms.footer.hoursWeekdayLabel}:</span>
 						<span>{data.cms.footer.hoursWeekday}</span>
-						<span class="mt-1 font-semibold text-slate-800">Minggu:</span>
+						<span class="mt-1 font-semibold text-slate-800">{data.cms.footer.hoursSundayLabel}:</span>
 						<span>{data.cms.footer.hoursSunday}</span>
 					</div>
 				</div>
