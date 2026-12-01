@@ -1,6 +1,13 @@
 <script lang="ts">
 	import '../app.css';
+	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
+	import {
+		loadGoogleTranslateScript,
+		protectMaterialIcons,
+		readStoredLang,
+		siteLang
+	} from '$lib/utils/translate';
 	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
 
@@ -16,14 +23,39 @@
 		return () => clearInterval(timer);
 	});
 
+	onMount(() => {
+		if (!data.isPublicRoute) return;
+		const stored = readStoredLang();
+		siteLang.set(stored);
+		if (stored === 'en') {
+			loadGoogleTranslateScript();
+		}
+
+		const observer = new MutationObserver(() => {
+			if (readStoredLang() === 'en') {
+				protectMaterialIcons(document.body);
+			}
+		});
+		observer.observe(document.body, { childList: true, subtree: true });
+
+		return () => observer.disconnect();
+	});
+
 	let gaInitScript = $derived(
 		data.gaMeasurementId
 			? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(data.gaMeasurementId)},{send_page_view:false});<\/script>`
 			: ''
 	);
 
-	afterNavigate(({ to }) => {
-		if (!data.gaMeasurementId || typeof window === 'undefined' || !to) return;
+	afterNavigate(({ from, to }) => {
+		if (typeof window === 'undefined' || !to) return;
+
+		if (data.isPublicRoute && from && from.url.pathname !== to.url.pathname && readStoredLang() === 'en') {
+			window.location.reload();
+			return;
+		}
+
+		if (!data.gaMeasurementId) return;
 		const win = window as unknown as {
 			gtag?: (cmd: string, target: string, params?: Record<string, unknown>) => void;
 		};
@@ -118,4 +150,8 @@
 	</main>
 {:else}
 	{@render children()}
+{/if}
+
+{#if data.isPublicRoute}
+	<div id="google_translate_element" class="hidden" aria-hidden="true"></div>
 {/if}

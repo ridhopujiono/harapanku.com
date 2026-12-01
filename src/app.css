@@ -37,3 +37,26 @@
 .icon-fill {
 	font-variation-settings: 'FILL' 1;
 }
+
+/* Sembunyikan banner, tooltip, dan frame bawaan Google Website Translator */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-te-balloon-frame {
+	display: none !important;
+	visibility: hidden !important;
+}
+
+body {
+	top: 0px !important;
+	position: static !important;
+}
+
+.goog-text-highlight {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}

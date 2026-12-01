@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LanguageToggle from '$lib/components/LanguageToggle.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -32,7 +33,8 @@
 		<a href="/" class="flex items-center gap-3" title="Kembali ke Beranda Harapanku">
 			<img src="/assets/images/logo.png" alt="Klinik Tumbuh Kembang Harapanku" class="h-10 w-auto object-contain sm:h-11" />
 		</a>
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-2.5 sm:gap-3">
+			<LanguageToggle />
 			<a
 				href="/#articles"
 				class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 font-subheading text-xs font-bold text-slate-700 transition hover:border-brand-blue hover:text-brand-blue sm:text-sm"
@@ -92,7 +94,7 @@
 				<div class="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-slate-100 py-4 text-xs font-semibold text-slate-600 sm:text-sm">
 					<div class="flex items-center gap-2">
 						<span class="material-symbols-outlined text-[19px] text-brand-blue">person</span>
-						<span>Penulis: <strong class="text-slate-900">{data.article.authorName}</strong></span>
+						<span>Penulis: <strong class="notranslate text-slate-900" translate="no">{data.article.authorName}</strong></span>
 					</div>
 					<div class="flex items-center gap-2">
 						<span class="material-symbols-outlined text-[19px] text-brand-blue">calendar_today</span>

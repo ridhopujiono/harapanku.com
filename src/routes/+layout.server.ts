@@ -29,6 +29,7 @@ export const load: LayoutServerLoad = async ({ url }) => {
 
 	return {
 		isCountdownMode,
+		isPublicRoute: !isInternalRoute,
 		launchAt,
 		gaMeasurementId
 	};

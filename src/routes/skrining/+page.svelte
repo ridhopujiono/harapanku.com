@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import LanguageToggle from '$lib/components/LanguageToggle.svelte';
 	import {
 		AGE_GROUP_LABELS,
 		MILESTONE_AGE_GROUPS,
@@ -182,9 +183,12 @@
 					🌱 TumbuhKembang.id
 				</span>
 			</a>
-			<span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
-				Pemantauan Milestone Usia 1–5 Tahun
-			</span>
+			<div class="flex items-center gap-2.5">
+				<LanguageToggle />
+				<span class="hidden rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 sm:inline-block">
+					Pemantauan Milestone Usia 1–5 Tahun
+				</span>
+			</div>
 		</div>
 	</header>
 

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import LanguageToggle from '$lib/components/LanguageToggle.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -142,7 +143,8 @@
 			</a>
 		</nav>
 
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-2.5 sm:gap-3">
+			<LanguageToggle />
 			<a
 				href="https://wa.me/6285248282929"
 				target="_blank"
@@ -509,7 +511,7 @@
 							<span class="mb-2 inline-block self-start rounded-full bg-brand-blue-light px-3 py-1 font-subheading text-xs font-bold text-brand-blue">
 								{member.role}
 							</span>
-							<h3 class="mb-2 font-heading text-lg font-bold text-slate-900">{member.name}</h3>
+							<h3 class="notranslate mb-2 font-heading text-lg font-bold text-slate-900" translate="no">{member.name}</h3>
 							<p class="font-body text-sm leading-relaxed text-slate-600">
 								{member.summary}
 							</p>
@@ -1019,7 +1021,7 @@
 									{testi.parentName.trim().slice(0, 1).toUpperCase() || 'O'}
 								</div>
 								<div class="min-w-0">
-									<h3 class="truncate font-heading text-sm font-bold text-slate-900">
+									<h3 class="notranslate truncate font-heading text-sm font-bold text-slate-900" translate="no">
 										{testi.parentName}
 									</h3>
 									<p class="truncate font-subheading text-xs font-medium text-slate-500">
@@ -1297,7 +1299,7 @@
 				<h4 class="font-heading text-base font-bold text-slate-900">Alamat Klinik</h4>
 				<div class="flex items-start gap-2 font-body text-sm text-slate-600">
 					<span class="material-symbols-outlined mt-0.5 text-[20px] text-brand-blue">location_on</span>
-					<span>{data.cms.footer.address}</span>
+					<span class="notranslate" translate="no">{data.cms.footer.address}</span>
 				</div>
 				<div class="flex items-center gap-2 font-body text-sm text-slate-600">
 					<span class="material-symbols-outlined text-[20px] text-brand-blue">call</span>
