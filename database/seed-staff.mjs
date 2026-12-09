@@ -16,7 +16,7 @@ const staffAccounts = [
 		id: '11111111-1111-4111-8111-111111111101',
 		fullName: 'Admin Care Coordinator',
 		email: 'admin@harapanku.id',
-		phoneWa: '628115400001',
+		phoneWa: '6285248282929',
 		role: 'admin',
 		therapist: null
 	},
@@ -58,7 +58,7 @@ async function main() {
 		await conn.execute(
 			`INSERT INTO users (id, full_name, email, phone_wa, password_hash, role, is_active)
 			 VALUES (?, ?, ?, ?, ?, ?, TRUE)
-			 ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), password_hash = VALUES(password_hash), role = VALUES(role)`,
+			 ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), phone_wa = VALUES(phone_wa), password_hash = VALUES(password_hash), role = VALUES(role)`,
 			[staff.id, staff.fullName, staff.email, staff.phoneWa, defaultPasswordHash, staff.role]
 		);
 

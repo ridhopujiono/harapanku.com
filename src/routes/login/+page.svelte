@@ -50,7 +50,7 @@
 					name="phoneWa"
 					type="tel"
 					required
-					placeholder="082257802227"
+					placeholder="08xxxxxxxxxx"
 					class="w-full rounded-xl border border-slate-200 px-4 py-2.5 font-body text-sm text-slate-800 outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue"
 				/>
 			</div>
@@ -77,16 +77,6 @@
 				{isSubmitting ? 'Memverifikasi...' : 'Masuk ke Portal'}
 			</button>
 		</form>
-
-		<div class="mt-6 rounded-2xl border border-slate-100 bg-slate-50 p-4 text-xs text-slate-600">
-			<p class="font-bold text-slate-800">Akun Demo Lokal (jika MySQL belum aktif):</p>
-			<ul class="mt-1.5 space-y-1 font-mono text-[11px]">
-				<li>Admin: 08115400001 / harapanku123</li>
-				<li>Psikolog: 08115400002 / harapanku123</li>
-				<li>Terapis: 08115400003 / harapanku123</li>
-				<li>Parent: 082257802227 / harapanku123</li>
-			</ul>
-		</div>
 
 		<div class="mt-5 text-center">
 			<a href="/" class="font-subheading text-xs font-semibold text-brand-blue hover:underline">

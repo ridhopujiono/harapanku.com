@@ -208,11 +208,14 @@
 
 				<div class="grid grid-cols-2 gap-3">
 					<div>
-						<label for="footer-wa" class="mb-1 block text-xs font-bold text-slate-700">Nomor WhatsApp Tampil</label>
+						<label for="footer-wa" class="mb-1 block text-xs font-bold text-slate-700">
+							Nomor WhatsApp Resmi (Tampil &amp; Link Semua Tombol WA)
+						</label>
 						<input
 							id="footer-wa"
 							name="whatsappDisplay"
 							value={data.footer.whatsappDisplay}
+							placeholder="+62 852-4828-2929"
 							class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm outline-none focus:border-blue-600"
 						/>
 					</div>

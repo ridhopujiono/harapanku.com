@@ -1,5 +1,6 @@
 import { env } from '$env/dynamic/private';
 import { loadLandingCms } from '$lib/server/cms';
+import { formatWaDigits } from '$lib/utils/whatsapp';
 import type { LayoutServerLoad } from './$types';
 
 const INTERNAL_BYPASS_PREFIXES = ['/login', '/logout', '/admin', '/clinic', '/parent'];
@@ -18,9 +19,11 @@ export const load: LayoutServerLoad = async ({ url }) => {
 		!Number.isNaN(launchTime) &&
 		Date.now() < launchTime;
 
+	const cms = await loadLandingCms();
+	const clinicWaNumber = formatWaDigits(cms.footer?.whatsappDisplay || env.CLINIC_WA_NUMBER);
+
 	let gaMeasurementId = '';
 	if (!url.pathname.startsWith('/admin')) {
-		const cms = await loadLandingCms();
 		const candidate = (cms.analytics?.measurementId || env.GA_MEASUREMENT_ID || '').trim();
 		if (VALID_GA_REGEX.test(candidate)) {
 			gaMeasurementId = candidate.toUpperCase();
@@ -31,6 +34,7 @@ export const load: LayoutServerLoad = async ({ url }) => {
 		isCountdownMode,
 		isPublicRoute: !isInternalRoute,
 		launchAt,
-		gaMeasurementId
+		gaMeasurementId,
+		clinicWaNumber
 	};
 };

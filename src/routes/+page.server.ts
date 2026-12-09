@@ -9,6 +9,7 @@ import { normalizeWa } from '$lib/server/auth';
 import { loadLandingCms } from '$lib/server/cms';
 import { saveDevAppointment } from '$lib/server/dev-store';
 import { loadPublishedTestimonials } from '$lib/server/testimonials';
+import { buildWaUrl, formatWaDigits } from '$lib/utils/whatsapp';
 import { env } from '$env/dynamic/private';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -142,7 +143,8 @@ export const actions: Actions = {
 			}
 		}
 
-		const clinicWa = env.CLINIC_WA_NUMBER ?? '6285248282929';
+		const cms = await loadLandingCms();
+		const clinicWa = formatWaDigits(cms.footer?.whatsappDisplay || env.CLINIC_WA_NUMBER);
 		const message = [
 			`Halo Care Coordinator Harapanku, saya ingin menjadwalkan Asesmen/Konsultasi:`,
 			`- Nama Orang Tua: ${parentName}`,
@@ -152,7 +154,7 @@ export const actions: Actions = {
 			`- Kode Ref: ${appointmentId.slice(0, 8).toUpperCase()}`
 		].join('\n');
 
-		const waUrl = `https://wa.me/${clinicWa}?text=${encodeURIComponent(message)}`;
+		const waUrl = buildWaUrl(clinicWa, message);
 
 		return {
 			success: true,

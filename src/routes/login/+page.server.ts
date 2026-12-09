@@ -24,7 +24,7 @@ const DEV_DEMO_ACCOUNTS: Array<{
 	fullName: string;
 	role: UserRole;
 }> = [
-	{ id: 'demo-admin-001', phoneWa: '628115400001', fullName: 'Admin Care Coordinator', role: 'admin' },
+	{ id: 'demo-admin-001', phoneWa: '6285248282929', fullName: 'Admin Care Coordinator', role: 'admin' },
 	{
 		id: 'demo-psych-001',
 		phoneWa: '628115400002',
